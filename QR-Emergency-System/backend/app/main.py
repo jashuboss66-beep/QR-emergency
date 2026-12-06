@@ -28,6 +28,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -50,6 +51,16 @@ app.include_router(qr.router)
 app.include_router(emergency.router)
 app.include_router(services.router)
 app.include_router(admin.router)
+
+
+@app.get("/", tags=["Health"])
+def root():
+    return {
+        "service": settings.APP_NAME,
+        "status": "running",
+        "health": "/api/health",
+        "docs": "/docs",
+    }
 
 
 @app.get("/api/health", tags=["Health"])

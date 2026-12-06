@@ -27,7 +27,11 @@ class Settings(BaseSettings):
     PUBLIC_BASE_URL: str = "http://localhost:3000"
 
     # CORS
-    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:8081"
+    CORS_ORIGINS: str = (
+        "http://localhost:3000,http://127.0.0.1:3000,http://localhost:8081,"
+        "https://qr-emergency.vercel.app"
+    )
+    CORS_ORIGIN_REGEX: str = r"^https://qr-emergency(-[a-z0-9-]+)?\.vercel\.app$"
 
     # File Storage
     UPLOAD_DIR: Path = BASE_DIR / "uploads"
@@ -51,7 +55,11 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> List[str]:
-        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        return [
+            origin.strip().rstrip("/")
+            for origin in self.CORS_ORIGINS.split(",")
+            if origin.strip()
+        ]
 
     @property
     def max_upload_bytes(self) -> int:

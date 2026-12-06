@@ -12,8 +12,22 @@ import type {
   User,
 } from "@/types";
 
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") || "http://localhost:8000";
+const RENDER_BACKEND_URL = "https://qr-emergency-wd2v.onrender.com";
+
+function resolveApiBaseUrl(): string {
+  const envUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim().replace(/\/$/, "");
+  if (envUrl) return envUrl;
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") {
+      return "http://localhost:8000";
+    }
+    return RENDER_BACKEND_URL;
+  }
+  return process.env.NODE_ENV === "production" ? RENDER_BACKEND_URL : "http://localhost:8000";
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 const TOKEN_KEY = "qr_emergency_token";
 

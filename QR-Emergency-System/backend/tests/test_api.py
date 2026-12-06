@@ -23,11 +23,30 @@ def _register_user(client, email="aarav@example.com", password="Password123", na
 
 
 def test_health_check(client):
+    root = client.get("/")
+    assert root.status_code == 200
+    assert root.json()["status"] == "running"
+
     resp = client.get("/api/health")
     assert resp.status_code == 200
     data = resp.json()
     assert data["status"] == "ok"
     assert data["database"] == "connected"
+
+    # Verify Vercel production & preview origins pass CORS preflight
+    for origin in [
+        "https://qr-emergency.vercel.app",
+        "https://qr-emergency-5hmbtanwh-jashu17.vercel.app",
+    ]:
+        preflight = client.options(
+            "/api/auth/register",
+            headers={
+                "Origin": origin,
+                "Access-Control-Request-Method": "POST",
+            },
+        )
+        assert preflight.status_code == 200
+        assert preflight.headers.get("access-control-allow-origin") == origin
 
 
 def test_register_login_and_validation(client):
