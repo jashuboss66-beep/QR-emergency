@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "QR Safety ID",
+    "slug": "qr-emergency-safety",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "qrsafety",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#0A2540",
+    "android": {
+      "package": "com.qremergency.safetyid",
+      "adaptiveIcon": {
+        "backgroundColor": "#0A2540"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow QR Safety ID to access your camera to scan emergency QR codes."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow QR Safety ID to use your location only when finding nearby hospitals and police stations."
+        }
+      ]
+    ]
+  }
+}

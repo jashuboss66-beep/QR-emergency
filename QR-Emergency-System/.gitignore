@@ -1,0 +1,39 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/generated_qr/*
+!backend/generated_qr/.gitkeep
+backend/.env
+.pytest_cache/
+
+# Node / Web
+node_modules/
+web/.next/
+web/out/
+web/.env.local
+web/.env*.local
+npm-debug.log*
+
+# Mobile / Expo
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/.env
+mobile/android/
+mobile/ios/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
